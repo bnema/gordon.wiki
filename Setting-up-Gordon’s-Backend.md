@@ -1,16 +1,3 @@
-
-
-- [Setting up Gordon’s Backend](#setting-up-gordons-backend)
-  - [Setting up Traefik](#setting-up-traefik)
-    - [Create a network](#create-a-network)
-    - [Create a docker-compose.yml](#create-a-docker-composeyml)
-    - [Configuration Files](#configuration-files)
-  - [Setting up Gordon](#setting-up-gordon)
-    - [Create a docker-compose.yml](#create-a-docker-composeyml-1)
-    - [Configuration Files](#configuration-files-1)
-  - [First start](#first-start)
-    - [First-Time Authentication](#first-time-authentication)
-
 <aside>
 ⚠️ This is the first draft of the wiki with the bare minimum to get you started with Gordon
 
