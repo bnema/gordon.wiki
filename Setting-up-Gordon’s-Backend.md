@@ -1,11 +1,10 @@
-<aside>
-⚠️ This is the first draft of the wiki with the bare minimum to get you started with Gordon
+# Setting up Gordon’s Backend
 
-</aside>
+    ⚠️ This is the first draft of the wiki with the bare minimum to get you started with Gordon
 
-# Setting up Traefik
+## Setting up Traefik
 
-## Create a network
+### Create a network
 
 The first step is to create a persistent network that will remain available even if Traefik goes down.
 
@@ -13,7 +12,7 @@ In this example, I'm using Podman, but the commands are the same for Docker.
 
 ```bash
 podman network create traefik
-```
+  ```
 
 To confirm creation, use the **`podman network ps`** command:
 
@@ -31,7 +30,7 @@ Now, let's proceed with Traefik's installation and configuration.
 podman pull traefik:latest
 ```
 
-## Create a docker-compose.yml
+### Create a docker-compose.yml
 
 Below is a basic configuration for Traefik:
 
@@ -56,16 +55,13 @@ networks:
     external: true
 ```
 
-<aside>
-💡 If you're using Docker your host container engine's socket is most likely `/var/run/docker.sock`. For Podman in rootless mode, you'll need to locate your user ID with `id -u`.
+If you're using Docker your host container engine's socket is most likely `/var/run/docker.sock` . For Podman in rootless mode, you'll need to locate your user ID with `id -u`.
 
-</aside>
-
-## ****Configuration Files****
+### Configuration Files
 
 Traefik uses `traefik.yml` for configuration, and `acme.json` to store SSL/TLS certificates for subdomains.
 
-### traefik.yml
+#### traefik.yml
 
 ```bash
 api:
@@ -91,12 +87,9 @@ certificatesResolvers:
         entryPoint: web
 ```
 
-<aside>
 ⚠️ The endpoint is `docker.sock`, which we've mapped to Podman in `docker-compose.yml`.
 
-</aside>
-
-### acme.json
+#### acme.json
 
 Create this file and set its permissions to read/write for your user only:
 
@@ -105,11 +98,17 @@ touch acme.json
 chmod 600 acme.json
 ```
 
-# Setting up Gordon
+## Start Traefik
+
+```bash
+podman-compose up -d
+```
+
+## Setting up Gordon
 
 Gordon is by design very close to the Traefik configuration.
 
-## Create a docker-compose.yml
+### Create a docker-compose.yml
 
 ```bash
 services:
@@ -136,17 +135,11 @@ networks:
     external: true
 ```
 
-<aside>
 ⚠️ Same as Traefik, Gordon must be able to interact with host container engine's socket.
 
-</aside>
-
-<aside>
 💡 The `data/` directory will store your SQLite database and temporary container images.
 
-</aside>
-
-## Configuration Files
+### Configuration Files
 
 Your `config.yml` should be in the same directory as your `docker-compose.yml`.
 
@@ -160,12 +153,10 @@ Admin:
     path: /your_admin_path # <- Your webui route path, be creative
 ContainerEngine:
     dockersock: /var/run/docker.sock 
+    network: taefik
 ```
 
-<aside>
 ⚠️ Same as Traefik. The endpoint is `docker.sock`, which we've mapped to Podman in `docker-compose.yml`.
-
-</aside>
 
 For instance:
 
@@ -192,10 +183,7 @@ Once everything is setup, its time to start the container
 podman-compose up
 ```
 
-<aside>
 ⚠️ The `-d` flag is omitted here to allow viewing the container's standard output directly.
-
-</aside>
 
 You should see output similar to:
 
@@ -205,12 +193,9 @@ You should see output similar to:
 2023/11/09 10:00:13 Starting server on port 80
 ```
 
-<aside>
 💡 Gordon will generate a new token at every startup until a user is authenticated and saved in the database.
 
-</aside>
-
-## ****First-Time Authentication****
+### First-Time Authentication
 
 Use the provided token and the URL from the example above for the initial login.
 
@@ -226,17 +211,12 @@ For the first login attempt, append the token to the URL as a query parameter:
 https://gordon.foobar.com/admin?token=48c11ca0fae4e28e3bb8c10c19a2dff
 ```
 
-<aside>
 💡 This step is only necessary for the initial authentication.
-
-</aside>
 
 Complete the GitHub OAuth process, and if successful, you will be redirected to the manager view.
 
-<aside>
-⚠️ If the manager's content appears empty, it likely indicates that Gordon cannot access the container engine socket. Double-check your `docker-compose.yml` and `config.yml` files.
 
-</aside>
+⚠️ If the manager's content appears empty, it likely indicates that Gordon cannot access the container engine socket. Double-check your `docker-compose.yml` and `config.yml` files.
 
 Finally, restart your container
 
