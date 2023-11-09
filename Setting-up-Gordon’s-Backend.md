@@ -3,7 +3,6 @@
 
 </aside>
 
-# Setting up Gordon’s Backend
 # Setting up Traefik
 
 ## Create a network
