@@ -31,7 +31,7 @@ Respond with `y` or `n` depending on whether you use Podman or Docker.
 
 Now let’s have a look at the generated config.yml:
 
-```bash
+```yaml
 General:
     storageDir: "~/tmp" # <- Where to store the images temporarily
     token: ""
@@ -57,7 +57,7 @@ As a client, prioritize setting the **token** and **backendURL**. Refer to [Sett
 
 Update your config.yml accordingly:
 
-```bash
+```yaml
 General:
     token: "048c11ca0fae4e28e3bb8c10c19a2dff"
 Http:

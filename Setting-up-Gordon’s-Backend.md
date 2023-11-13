@@ -18,10 +18,10 @@ To confirm creation, use the **`podman network ps`** command:
 
 ```bash
 podman network ps
-
+# You should see something like:
 NETWORK ID    NAME            VERSION     PLUGINS
-2f159bab938a  podman          0.4.0       bridge,portmap,firewall,tuning
-838bd7f810a0  traefik         0.4.0       bridge,portmap,firewall,tuning,dnsname
+XXXXXXX  podman          0.4.0       bridge,portmap,firewall,tuning
+XXXXXXX  traefik         0.4.0       bridge,portmap,firewall,tuning,dnsname
 ```
 
 Now, let's proceed with Traefik's installation and configuration.
@@ -34,7 +34,7 @@ podman pull traefik:latest
 
 Below is a basic configuration for Traefik:
 
-```bash
+```yaml
 services:
   traefik:
     image: traefik:latest
@@ -63,7 +63,7 @@ Traefik uses `traefik.yml` for configuration, and `acme.json` to store SSL/TLS c
 
 #### traefik.yml
 
-```bash
+```yaml
 api:
   dashboard: false
 
@@ -110,7 +110,7 @@ Gordon is by design very close to the Traefik configuration.
 
 ### Create a docker-compose.yml
 
-```bash
+```yaml
 services:
   gordon:
     container_name: gordon-testing
@@ -128,7 +128,8 @@ services:
       - "traefik.enable=true"
       - "traefik.http.routers.gordon.rule=Host(`gordon.foobar.com`)"
       - "traefik.http.routers.gordon.entrypoints=websecure"
-		ports:
+      - "traefik.http.routers.gordon.tls.certresolver=letsencrypt"
+    ports:
       - "8383:80" 
 networks:
   traefik:
@@ -143,7 +144,7 @@ networks:
 
 Your `config.yml` should be in the same directory as your `docker-compose.yml`.
 
-```bash
+```yaml
 General:
     storageDir: ./data
 Http:
