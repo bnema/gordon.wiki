@@ -39,7 +39,7 @@ services:
   traefik:
     image: traefik:latest
     container_name: traefik
-		restart: unless-stopped
+    restart: unless-stopped
     ports:
       - "80:80"
       - "443:443"
