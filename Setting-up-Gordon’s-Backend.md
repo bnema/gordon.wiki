@@ -113,7 +113,7 @@ Gordon is by design very close to the Traefik configuration.
 ```yaml
 services:
   gordon:
-    container_name: gordon-testing
+    container_name: gordon
     image: ghcr.io/bnema/gordon:latest
     environment:
       PROXY_URL: "https://gordon-proxy.bamen.dev"
