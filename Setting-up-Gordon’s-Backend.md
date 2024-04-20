@@ -116,6 +116,7 @@ services:
     container_name: gordon-testing
     image: ghcr.io/bnema/gordon:latest
     environment:
+      PROXY_URL: "https://gordon-proxy.bamen.dev"
       SESSION_SECRET: "define a secret for your session"
     volumes:
       - ./data:/data
