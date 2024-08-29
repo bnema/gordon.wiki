@@ -79,7 +79,7 @@ providers:
     exposedByDefault: false
 
 certificatesResolvers:
-  letsencrypt:
+  myresolver:
     acme:
       email: your@e-mail.com
       storage: acme.json
