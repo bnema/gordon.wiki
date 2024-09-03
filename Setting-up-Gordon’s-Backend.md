@@ -156,6 +156,11 @@ Admin:
 ContainerEngine:
     dockersock: /var/run/docker.sock 
     network: taefik
+Traefik:
+    entryPoint: web # <- http entrypoint 
+    secureEntryPoint: # <- https entrypoint
+    resolver: myresolver # <- your tls resolver 
+
 ```
 
 ⚠️ Same as Traefik. The endpoint is `docker.sock`, which we've mapped to Podman in `docker-compose.yml`.
