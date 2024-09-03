@@ -1,12 +1,14 @@
+# Setting up Gordon’s Backend
+
 # Setting up Gordon’s Client
 
 ⚠️ This is the first draft of the wiki with the bare minimum to get you started with Gordon
 
 ## Installation
 
- ⚠️ This guide focus on Linux users, but the principles should be transferable to other operating systems with minor adjustments.
+⚠️ This guide focus on Linux users, but the principles should be transferable to other operating systems with minor adjustments.
 
-Download the latest release of Gordon from [https://github.com/bnema/gordon/releases/latest](https://github.com/bnema/gordon/releases/latest)
+Download the latest release of Gordon from https://github.com/bnema/gordon/releases/latest
 
 Unzip and move the Gordon binary to a directory included in your system's PATH to make it accessible from any terminal location:
 
@@ -48,20 +50,25 @@ ContainerEngine:
     podmansock: /run/user/1000/podman/podman.sock
     podman: true
     network: ""
+Traefik:
+    entryPoint: web
+    secureEntryPoint: websecure
+    resolver: myresolver
+
 ```
 
-💡 Both client and backend share this configuration. You may run Gordon's backend on a host machine if preferred.
-⚠️ The `https` boolean is a backend configuration. When false, it allows you to run as localhost for testing purposes.
+💡 Both client and backend share this configuration.
 
-As a client, prioritize setting the **token** and **backendURL**. Refer to [Setting up Gordon’s Backend](Setting-up-Gordon’s-Backend.md) for details.
+⚠️ The `https` boolean is a **backend** configuration. When false, it allows you to run as localhost for testing purposes.
 
-Update your config.yml accordingly:
+As a client, prioritize setting the **backendURL** (e.g: [https://gordon.foobar.com/](https://gordon.foobar.com/))
+
+Update your config.yml accordingly
 
 ```yaml
-General:
-    token: "048c11ca0fae4e28e3bb8c10c19a2dff"
+
 Http:
-    backendURL: "https://gordon.foobar.com"
+    backendURL: "<https://gordon.foobar.com>"
 ```
 
 ## Start gordon
@@ -89,14 +96,20 @@ Flags:
 Use "gordon [command] --help" for more information about a command.
 ```
 
-## Verify your configuration
+## Test your configuration and retrieve a token
 
-Test your setup with **`gordon ping`**. A successful response will look like this:
+You can try to ping your backend, this will start a device flow authentification process and grant you a token.
 
 ```bash
+gordon ping
+Token is not set. Starting OAuth device flow...
+Starting device flow authentication...
+Please go to https://github.com/login/device and enter the code: 0423-FF4C
+Authentication successful!
+Configuration saved to /home/user/.config/Gordon/config.yml
 Pong!
-Server up since: X hours ago
-Server version: 0.X.X
+Server up since: X minutes ago
+Server version:
 ```
 
 Congratulations! Your Gordon client is now operational.
