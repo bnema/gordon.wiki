@@ -158,7 +158,7 @@ ContainerEngine:
     network: taefik
 Traefik:
     entryPoint: web # <- http entrypoint 
-    secureEntryPoint: # <- https entrypoint
+    secureEntryPoint: websecure # <- https entrypoint
     resolver: myresolver # <- your tls resolver 
 
 ```
