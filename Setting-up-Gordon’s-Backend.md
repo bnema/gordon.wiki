@@ -130,8 +130,8 @@ services:
       - "traefik.http.routers.gordon.rule=Host(`gordon.foobar.com`)"
       - "traefik.http.routers.gordon.entrypoints=websecure"
       - "traefik.http.routers.gordon.tls.certresolver=letsencrypt"
-    ports:
-      - "8383:80" 
+      - "traefik.http.services.gordon.loadbalancer.server.port=80"
+
 networks:
   traefik:
     external: true
@@ -149,10 +149,10 @@ Your `config.yml` should be in the same directory as your `docker-compose.yml`.
 General:
     storageDir: ./data
 Http:
-    domain: # <- Your domain + tld
-    subDomain: # <- Same as you've defined in your Traefik's docker-compose.yml
+    domain: # <- Your domain.tld (e.g: foobar.com)
+    subDomain: # <- (e.g: gordon)
 Admin:
-    path: /your_admin_path # <- Your webui route path, be creative
+    path: /admin # <- Your webui access (slash required)
 ContainerEngine:
     dockersock: /var/run/docker.sock 
     network: taefik
