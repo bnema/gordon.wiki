@@ -17,8 +17,9 @@ docker pull nginx:latest
 Deploy the image using the `gordon deploy` command:
 
 ```bash
-gordon deploy nginx -p 8888:80 -t nginx.foobar.com
+gordon deploy nginx -p 80 -t nginx.foobar.com
 ```
+⚠️  The -p (port) parameter corresponds to your application's internal container port. This is used for Traefik to setup the loadbalancer which route traffic to the container's internal port without exposing it directly.
 
 💡 NB:
 
