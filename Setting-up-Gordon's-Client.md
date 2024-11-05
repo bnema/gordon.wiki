@@ -1,5 +1,3 @@
-# Setting up Gordon’s Backend
-
 # Setting up Gordon’s Client
 
 ⚠️ This is the first draft of the wiki with the bare minimum to get you started with Gordon
